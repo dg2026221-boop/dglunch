@@ -272,51 +272,7 @@ show_ranking = st.sidebar.checkbox("하트 순위 보기", value=True)
 favorite_emoji = st.sidebar.selectbox(
     "버튼 이모지 고르기", ["❤️", "💖", "😋", "⭐", "🔥"]
 )
-st.sidebar.write("---")
-st.sidebar.write("맛있게 먹고, 마음에 드는 메뉴에 하트를 눌러 주세요!")
 
-# 9. 전체 하트 수 계산
-total_hearts = sum(st.session_state["hearts"].values())
-
-# 10. 숫자 요약 카드 (전체 하트 수 / 1등 메뉴)
-top_menu = max(st.session_state["hearts"], key=st.session_state["hearts"].get)
-with st.container(border=True):
-    col_a, col_b = st.columns(2)
-    col_a.metric("전체 하트 수", f"{total_hearts}개")
-    if total_hearts > 0:
-        col_b.metric("현재 1등 메뉴", top_menu)
-    else:
-        col_b.metric("현재 1등 메뉴", "아직 없어요")
-
-# 풍선 효과: 하트를 눌러 10의 배수가 된 직후 한 번만 보여 줍니다.
-if st.session_state["celebrate"]:
-    if show_balloons:
-        st.balloons()
-    st.session_state["celebrate"] = False
-
-st.write("")  # 빈 줄로 간격 주기
-
-# 11. 메뉴를 한 줄씩 보여 주기: [그림] [메뉴 이름] [하트 버튼]
-for menu, image_url in menu_images.items():
-    # border=True: 메뉴 한 줄을 테두리 상자(카드)로 감쌉니다.
-    with st.container(border=True):
-        col_img, col_name, col_btn = st.columns([1, 2, 1], vertical_alignment="center")
-
-        # 왼쪽 칸: 메뉴 그림
-        with col_img:
-            st.image(image_url, use_container_width=True)
-
-        # 가운데 칸: 메뉴 이름
-        with col_name:
-            st.markdown(f"### 🍽️ {menu}")
-
-        # 오른쪽 칸: 하트 버튼 (버튼 글자에 하트 수가 함께 보입니다.)
-        with col_btn:
-            st.button(
-                f"{favorite_emoji} {st.session_state['hearts'][menu]}",
-                key=f"btn_{menu}",
-                on_click=add_heart,
-                args=(menu,),
             )
 
 
