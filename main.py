@@ -178,6 +178,9 @@ st.caption("당곡고 친구들, 오늘도 맛있는 점심 먹어요! 🍚")
 # main.py
 # 두근두근 급식실 - 스트림릿 앱 (하트 무늬 배경 버전)
 # 메뉴 그림과 이름을 보여 주고, 하트 버튼을 누르면 하트 수가 1씩 올라가는 앱입니다.
+# main.py
+# 두근두근 급식실 - 스트림릿 앱 (하트 무늬 배경 버전)
+# 메뉴 그림과 이름을 보여 주고, 하트 버튼을 누르면 하트 수가 1씩 올라가는 앱입니다.
 
 import streamlit as st
 
@@ -286,4 +289,50 @@ with st.container(border=True):
         col_b.metric("현재 1등 메뉴", "아직 없어요")
 
 # 풍선 효과: 하트를 눌러 10의 배수가 된 직후 한 번만 보여 줍니다.
-if st.session_state["celebr
+if st.session_state["celebrate"]:
+    if show_balloons:
+        st.balloons()
+    st.session_state["celebrate"] = False
+
+st.write("")  # 빈 줄로 간격 주기
+
+# 11. 메뉴를 한 줄씩 보여 주기: [그림] [메뉴 이름] [하트 버튼]
+for menu, image_url in menu_images.items():
+    # border=True: 메뉴 한 줄을 테두리 상자(카드)로 감쌉니다.
+    with st.container(border=True):
+        col_img, col_name, col_btn = st.columns([1, 2, 1], vertical_alignment="center")
+
+        # 왼쪽 칸: 메뉴 그림
+        with col_img:
+            st.image(image_url, use_container_width=True)
+
+        # 가운데 칸: 메뉴 이름
+        with col_name:
+            st.markdown(f"### 🍽️ {menu}")
+
+        # 오른쪽 칸: 하트 버튼 (버튼 글자에 하트 수가 함께 보입니다.)
+        with col_btn:
+            st.button(
+                f"{favorite_emoji} {st.session_state['hearts'][menu]}",
+                key=f"btn_{menu}",
+                on_click=add_heart,
+                args=(menu,),
+            )
+
+# 12. 하트 순위 TOP 3 보여 주기
+if show_ranking:
+    with st.container(border=True):
+        st.subheader("🏆 하트 순위 TOP 3")
+        # 하트 수가 많은 순서로 정렬합니다. (reverse=True는 큰 수부터)
+        ranking = sorted(
+            st.session_state["hearts"].items(), key=lambda x: x[1], reverse=True
+        )
+        medals = ["🥇", "🥈", "🥉"]
+        for i in range(3):
+            name, count = ranking[i]
+            st.write(f"{medals[i]} {name} - {count}개")
+
+# 13. 맨 아래 응원 문구
+st.caption("당곡고 친구들, 오늘도 맛있는 점심 먹어요! 🍚")
+
+  
