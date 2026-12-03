@@ -319,20 +319,5 @@ for menu, image_url in menu_images.items():
                 args=(menu,),
             )
 
-# 12. 하트 순위 TOP 3 보여 주기
-if show_ranking:
-    with st.container(border=True):
-        st.subheader("🏆 하트 순위 TOP 3")
-        # 하트 수가 많은 순서로 정렬합니다. (reverse=True는 큰 수부터)
-        ranking = sorted(
-            st.session_state["hearts"].items(), key=lambda x: x[1], reverse=True
-        )
-        medals = ["🥇", "🥈", "🥉"]
-        for i in range(3):
-            name, count = ranking[i]
-            st.write(f"{medals[i]} {name} - {count}개")
-
-# 13. 맨 아래 응원 문구
-st.caption("당곡고 친구들, 오늘도 맛있는 점심 먹어요! 🍚")
 
   
